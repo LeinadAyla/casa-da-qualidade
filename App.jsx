@@ -4,6 +4,70 @@ import ProcessManagement from './components/ProcessManagement';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (email === 'admin.qualidade@casadaqualidade.com' && password === 'Qualidade@2026!') {
+      setIsLoggedIn(true);
+      setLoginError('');
+    } else {
+      setLoginError('E-mail ou senha inválidos.');
+    }
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+        <div className="card shadow-lg p-4" style={{ maxWidth: '400px', width: '100%' }}>
+          <div className="card-body">
+            <h3 className="card-title text-center mb-4 d-flex align-items-center justify-content-center gap-2">
+              <i className="bi bi-shield-check fs-4 text-success"></i>
+              Login Casa da Qualidade
+            </h3>
+            {loginError && (
+              <div className="alert alert-danger text-center" role="alert">
+                {loginError}
+              </div>
+            )}
+            <form onSubmit={handleLogin}>
+              <div className="mb-3">
+                <label htmlFor="emailInput" className="form-label">E-mail</label>
+                <input
+                  type="email"
+                  className="form-control"
+                  id="emailInput"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="mb-4">
+                <label htmlFor="passwordInput" className="form-label">Senha</label>
+                <input
+                  type="password"
+                  className="form-control"
+                  id="passwordInput"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="d-grid">
+                <button type="submit" className="btn btn-success btn-lg">Entrar</button>
+              </div>
+            </form>
+          </div>
+          <div className="card-footer text-center text-muted small mt-3 pt-3 border-top">
+            Enterprise Edition v2.6
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="d-flex min-vh-100 bg-light">
